@@ -1,0 +1,46 @@
+# Copy to <AGENT_HOME>/config.toml (default .hermes-lite/config.toml).
+# Environment variables win over this file; .env is also read from the workspace.
+
+[provider]
+name = "deepseek"
+base_url = "https://api.deepseek.com"
+model = "deepseek-chat"
+fast_model = "deepseek-chat"      # used by background reflection / judge
+api_key_env = "DEEPSEEK_API_KEY"
+timeout_s = 120
+max_retries = 2
+temperature = 0.2
+max_tokens = 4096
+stream = true
+# USD per million tokens, for cost accounting only. Edit to your contract.
+input_price_per_mtok = 0.27
+output_price_per_mtok = 1.10
+
+[agent]
+max_turns = 50               # model calls per turn
+max_tool_iterations = 60     # tool calls per turn
+resume_messages = 20
+max_tool_result_chars = 12000
+max_context_chars = 400000
+
+[memory]
+memory_chars = 2200          # MEMORY.md budget (characters, not tokens)
+user_chars = 1375            # USER.md budget
+nudge_every = 10             # turns between memory reflections
+
+[skills]
+catalog_chars = 6000
+nudge_every = 10             # tool iterations between skill reflections
+# builtin_dir = "skills"     # optional override
+
+[security]
+mode = "on_loop"             # in_loop | on_loop | yolo | unattended
+approval_timeout_s = 300
+
+[reflect]
+enabled = true
+memory_every_turns = 10
+skill_every_tool_calls = 10
+
+[goal]
+max_rounds = 20

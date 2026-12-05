@@ -1,0 +1,23 @@
+[project]
+name = "hermes-lite"
+version = "0.1.0"
+description = "A long-running AI agent built after the Hermes Agent playbook: 7 layers, 9 steps, OS-level guardrails."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "hermes-lite" }]
+dependencies = []
+
+[project.scripts]
+hermes-lite = "hermes_lite.cli:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["hermes_lite*"]
+
+[tool.pytest.ini_options]
+# Tests use stdlib unittest so no dev dependency is required.
+testpaths = ["tests"]
